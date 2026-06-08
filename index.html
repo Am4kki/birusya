@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ремонт холодильников «Бирюса»</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #e8f4fd;
+    --sky: #c2e0f4;
+    --blue: #2176ae;
+    --deep: #0d3b66;
+    --frost: #f0f8ff;
+    --mid: #5fa8d3;
+    --white: #ffffff;
+    --gray: #f4f7fb;
+    --text: #1a2a3a;
+    --muted: #5a7a9a;
+    --danger: #c0392b;
+    --danger-bg: #fef5f4;
+    --success: #1a7a4a;
+    --card-shadow: 0 4px 24px rgba(33,118,174,0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--frost);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ─── NAVIGATION ─────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--deep);
+    border-bottom: 3px solid var(--mid);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--sky);
+    white-space: nowrap;
+    margin-right: 16px;
+    padding: 14px 0;
+    letter-spacing: -0.02em;
+  }
+
+  nav a {
+    color: #b8d8f0;
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 16px 14px;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 6px;
+    display: block;
+  }
+  nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  nav a.active { color: #fff; background: var(--blue); }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  #home {
+    background: linear-gradient(135deg, var(--deep) 0%, #1354a0 55%, var(--blue) 100%);
+    color: white;
+    padding: 80px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(92,168,211,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #home::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(13,59,102,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--sky);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Geologica', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-title span { color: var(--sky); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: #b8d8f0;
+    max-width: 560px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--deep);
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(194,224,244,0.35);
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(194,224,244,0.5); }
+
+  .hero-fridge {
+    flex-shrink: 0;
+    width: 200px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .fridge-svg { width: 160px; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.35)); }
+
+  /* ─── CARDS (homepage) ──────────────────────────────── */
+  .quick-cards {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .qcard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    text-decoration: none;
+    color: var(--text);
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .qcard:hover {
+    border-color: var(--mid);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(33,118,174,0.16);
+  }
+
+  .qcard-icon { font-size: 2rem; }
+
+  .qcard-title {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--deep);
+  }
+
+  .qcard-hint { font-size: 0.83rem; color: var(--muted); }
+
+  /* ─── SECTIONS ───────────────────────────────────────── */
+  section {
+    padding: 72px 24px;
+  }
+
+  section:nth-child(even) { background: var(--white); }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: #e4f0fb;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Geologica', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 640px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  /* ─── DEVICE PARTS ───────────────────────────────────── */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) { .parts-grid { grid-template-columns: 1fr; } }
+
+  .parts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .parts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--gray);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .parts-list li:hover { background: var(--ice); }
+
+  .part-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+
+  .part-info strong {
+    display: block;
+    font-weight: 600;
+    color: var(--deep);
+    font-size: 0.92rem;
+  }
+
+  .part-info span { font-size: 0.82rem; color: var(--muted); }
+
+  /* fridge diagram */
+  .fridge-diagram {
+    background: linear-gradient(160deg, var(--ice) 0%, #daeef9 100%);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    border: 2px solid var(--sky);
+  }
+
+  /* ─── FAULT CARDS ────────────────────────────────────── */
+  .faults-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .fault-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #e0edf8;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .fault-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(33,118,174,0.15); }
+
+  .fault-header {
+    background: linear-gradient(90deg, var(--deep) 0%, var(--blue) 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fault-icon { font-size: 1.5rem; }
+
+  .fault-name {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .fault-body { padding: 20px; }
+
+  .fault-row { margin-bottom: 14px; }
+
+  .fault-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 5px;
+  }
+
+  .fault-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .fault-text ul { padding-left: 16px; }
+  .fault-text li { margin-bottom: 3px; }
+
+  .user-can {
+    background: #edf7f0;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border-left: 3px solid #27ae60;
+    font-size: 0.85rem;
+    color: #1a5a30;
+    margin-top: 10px;
+  }
+
+  /* ─── DIAGNOSTICS ────────────────────────────────────── */
+  .diag-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .diag-btn {
+    background: var(--white);
+    border: 2px solid var(--sky);
+    color: var(--deep);
+    font-family: 'Onest', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 12px 22px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .diag-btn:hover, .diag-btn.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .diag-result {
+    display: none;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+    border: 2px solid var(--sky);
+    animation: fadeIn 0.3s ease;
+  }
+  .diag-result.visible { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .diag-result-title {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--deep);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .steps-list { list-style: none; counter-reset: step; }
+
+  .steps-list li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.93rem;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+
+  .steps-list li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  .service-note {
+    margin-top: 20px;
+    background: #fff8e6;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    border-left: 3px solid #f0a500;
+    font-size: 0.88rem;
+    color: #7a4e00;
+  }
+
+  /* ─── REPAIR ─────────────────────────────────────────── */
+  .repair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 700px) { .repair-grid { grid-template-columns: 1fr; } }
+
+  .repair-box {
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .repair-box.self {
+    background: #edf7f0;
+    border: 2px solid #a8dab5;
+  }
+
+  .repair-box.pro {
+    background: #fef5f4;
+    border: 2px solid #f5c6c2;
+  }
+
+  .repair-box-title {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .repair-box.self .repair-box-title { color: #1a7a4a; }
+  .repair-box.pro .repair-box-title { color: var(--danger); }
+
+  .repair-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .repair-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .repair-list li::before {
+    content: '✓';
+    flex-shrink: 0;
+    color: #1a7a4a;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .repair-box.pro .repair-list li::before {
+    content: '⚠';
+    color: var(--danger);
+  }
+
+  /* ─── SAFETY ─────────────────────────────────────────── */
+  #safety { background: #fff; }
+
+  .safety-block {
+    background: linear-gradient(135deg, #fff4f3 0%, #ffe8e6 100%);
+    border: 2px solid #f5c6c2;
+    border-radius: var(--radius);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .safety-block::before {
+    content: '⚠';
+    position: absolute;
+    right: 24px; top: 16px;
+    font-size: 5rem;
+    opacity: 0.08;
+  }
+
+  .safety-title {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--danger);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .safety-rules { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .safety-rules li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .safety-rules li .s-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  .safety-rules li.ok .s-icon { background: #27ae60; }
+
+  /* ─── ABOUT ──────────────────────────────────────────── */
+  .about-box {
+    background: linear-gradient(135deg, var(--ice) 0%, #daeef9 100%);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 2px solid var(--sky);
+  }
+
+  .about-box p { margin-bottom: 14px; font-size: 0.96rem; }
+  .about-box p:last-child { margin-bottom: 0; }
+
+  /* ─── SOURCES ────────────────────────────────────────── */
+  .sources-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sources-list li {
+    background: var(--gray);
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-left: 3px solid var(--mid);
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--deep);
+    color: #b8d8f0;
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--sky); text-decoration: none; }
+
+  /* ─── TABLE ──────────────────────────────────────────── */
+  .faults-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+
+  .faults-table th {
+    background: var(--deep);
+    color: white;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Geologica', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+
+  .faults-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e8f0f8;
+    vertical-align: top;
+  }
+
+  .faults-table tr:last-child td { border-bottom: none; }
+  .faults-table tr:hover td { background: var(--ice); }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero-fridge { width: 120px; }
+    .fridge-svg { width: 100px; }
+    .faults-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .quick-cards { grid-template-columns: 1fr 1fr; }
+    .repair-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">❄ Бирюса</span>
+    <a href="#home" class="active">Главная</a>
+    <a href="#device">Устройство</a>
+    <a href="#faults">Неисправности</a>
+    <a href="#diag">Диагностика</a>
+    <a href="#repair">Ремонт</a>
+    <a href="#safety">Безопасность</a>
+    <a href="#about">О проекте</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────────── -->
+<section id="home" style="padding: 80px 24px 56px;">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Справочник по технике «Бирюса»</div>
+      <h1 class="hero-title">
+        Основные неисправности<br>и особенности ремонта<br><span>холодильников «Бирюса»</span>
+      </h1>
+      <p class="hero-desc">
+        Сайт помогает определить возможную причину неисправности холодильника и понять, какие действия можно выполнить самостоятельно, а когда необходимо обратиться к специалисту.
+      </p>
+      <a href="#diag" class="hero-btn">▶ Начать диагностику</a>
+    </div>
+    <div class="hero-fridge">
+      <!-- SVG холодильник -->
+      <svg class="fridge-svg" viewBox="0 0 140 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Корпус -->
+        <rect x="10" y="10" width="120" height="280" rx="12" fill="#d4ebf8" stroke="#5fa8d3" stroke-width="3"/>
+        <!-- Морозилка -->
+        <rect x="14" y="14" width="112" height="90" rx="8" fill="#b0d8f0" stroke="#5fa8d3" stroke-width="2"/>
+        <!-- Разделитель -->
+        <rect x="10" y="104" width="120" height="6" fill="#5fa8d3"/>
+        <!-- Холодильная камера -->
+        <rect x="14" y="112" width="112" height="172" rx="8" fill="#d4ebf8"/>
+        <!-- Ручка морозилки -->
+        <rect x="94" y="45" width="12" height="28" rx="5" fill="#2176ae"/>
+        <!-- Ручка холодильника -->
+        <rect x="94" y="160" width="12" height="44" rx="5" fill="#2176ae"/>
+        <!-- Снежинка на морозилке -->
+        <text x="38" y="68" font-size="32" fill="#5fa8d3" opacity="0.6">❄</text>
+        <!-- Маленькие полочки -->
+        <rect x="20" y="150" width="100" height="3" rx="2" fill="#a0c8e0"/>
+        <rect x="20" y="195" width="100" height="3" rx="2" fill="#a0c8e0"/>
+        <rect x="20" y="240" width="100" height="3" rx="2" fill="#a0c8e0"/>
+        <!-- Ящик внизу -->
+        <rect x="18" y="254" width="104" height="24" rx="5" fill="#b0d8f0" stroke="#5fa8d3" stroke-width="1.5"/>
+        <!-- Ножки -->
+        <rect x="22" y="285" width="14" height="8" rx="3" fill="#a0c8e0"/>
+        <rect x="104" y="285" width="14" height="8" rx="3" fill="#a0c8e0"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Быстрые карточки -->
+  <div class="quick-cards">
+    <a href="#faults" class="qcard">
+      <span class="qcard-icon">🌡️</span>
+      <div class="qcard-title">Нет охлаждения</div>
+      <div class="qcard-hint">Возможные причины и что делать</div>
+    </a>
+    <a href="#faults" class="qcard">
+      <span class="qcard-icon">⚙️</span>
+      <div class="qcard-title">Компрессор без остановки</div>
+      <div class="qcard-hint">Диагностика и действия</div>
+    </a>
+    <a href="#faults" class="qcard">
+      <span class="qcard-icon">🔊</span>
+      <div class="qcard-title">Шум и вибрация</div>
+      <div class="qcard-hint">Что проверить самостоятельно</div>
+    </a>
+    <a href="#faults" class="qcard">
+      <span class="qcard-icon">💧</span>
+      <div class="qcard-title">Лёд или вода в камере</div>
+      <div class="qcard-hint">Причины образования и устранение</div>
+    </a>
+  </div>
+</section>
+
+<!-- ─── УСТРОЙСТВО ─────────────────────────────────── -->
+<section id="device">
+  <div class="section-inner">
+    <div class="section-tag">Раздел 1</div>
+    <h2 class="section-title">Устройство холодильника</h2>
+    <p class="section-desc">Холодильник переносит тепло из камеры наружу. Компрессор обеспечивает непрерывное движение хладагента по замкнутому контуру.</p>
+
+    <div class="parts-grid">
+      <ul class="parts-list">
+        <li>
+          <div class="part-num">1</div>
+          <div class="part-info">
+            <strong>Компрессор</strong>
+            <span>Сжимает хладагент и создаёт давление в системе</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">2</div>
+          <div class="part-info">
+            <strong>Конденсатор</strong>
+            <span>Расположен на задней стенке; отдаёт тепло в окружающую среду</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">3</div>
+          <div class="part-info">
+            <strong>Испаритель</strong>
+            <span>Находится в камере; поглощает тепло и обеспечивает охлаждение</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">4</div>
+          <div class="part-info">
+            <strong>Капиллярная трубка</strong>
+            <span>Дросселирует хладагент — снижает давление перед испарителем</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">5</div>
+          <div class="part-info">
+            <strong>Фильтр-осушитель</strong>
+            <span>Задерживает влагу и загрязнения в контуре</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">6</div>
+          <div class="part-info">
+            <strong>Терморегулятор</strong>
+            <span>Управляет включением и выключением компрессора по температуре</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">7</div>
+          <div class="part-info">
+            <strong>Пускозащитное реле</strong>
+            <span>Запускает и защищает компрессор от перегрузки</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">8</div>
+          <div class="part-info">
+            <strong>Уплотнитель двери</strong>
+            <span>Обеспечивает герметичность камеры</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">9</div>
+          <div class="part-info">
+            <strong>Лампа освещения</strong>
+            <span>Включается при открытии дверцы</span>
+          </div>
+        </li>
+        <li>
+          <div class="part-num">10</div>
+          <div class="part-info">
+            <strong>Дренажное отверстие</strong>
+            <span>Отводит воду при размораживании в поддон</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="fridge-diagram">
+        <svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg" style="width:200px;">
+          <!-- Корпус -->
+          <rect x="20" y="10" width="160" height="330" rx="14" fill="#c8e6f8" stroke="#2176ae" stroke-width="2.5"/>
+          <!-- Морозилка -->
+          <rect x="24" y="14" width="152" height="110" rx="10" fill="#a8d4ee" stroke="#2176ae" stroke-width="1.5"/>
+          <!-- Разделитель -->
+          <rect x="20" y="124" width="160" height="7" fill="#2176ae" rx="2"/>
+          <!-- Холодильная камера -->
+          <rect x="24" y="133" width="152" height="200" rx="10" fill="#c8e6f8"/>
+
+          <!-- Ручки -->
+          <rect x="158" y="55" width="14" height="32" rx="6" fill="#0d3b66"/>
+          <rect x="158" y="200" width="14" height="50" rx="6" fill="#0d3b66"/>
+
+          <!-- Испаритель (морозилка) -->
+          <rect x="32" y="22" width="136" height="90" rx="7" fill="#5fa8d3" opacity="0.3"/>
+          <text x="100" y="75" text-anchor="middle" font-size="11" fill="#0d3b66" font-family="sans-serif" font-weight="700">ИСПАРИТЕЛЬ</text>
+          <text x="100" y="90" text-anchor="middle" font-size="9" fill="#2176ae" font-family="sans-serif">(морозильная камера)</text>
+
+          <!-- Полки -->
+          <rect x="30" y="170" width="140" height="3" rx="2" fill="#7ab8d8"/>
+          <rect x="30" y="220" width="140" height="3" rx="2" fill="#7ab8d8"/>
+          <rect x="30" y="270" width="140" height="3" rx="2" fill="#7ab8d8"/>
+
+          <!-- Ящик -->
+          <rect x="28" y="304" width="144" height="24" rx="6" fill="#a8d4ee" stroke="#2176ae" stroke-width="1.5"/>
+
+          <!-- Ножки -->
+          <rect x="32" y="337" width="18" height="6" rx="3" fill="#7ab8d8"/>
+          <rect x="150" y="337" width="18" height="6" rx="3" fill="#7ab8d8"/>
+
+          <!-- Лампа -->
+          <circle cx="50" cy="145" r="8" fill="#fff176" stroke="#f0a500" stroke-width="1.5"/>
+          <text x="65" y="149" font-size="8.5" fill="#0d3b66" font-family="sans-serif">Лампа</text>
+
+          <!-- Терморегулятор -->
+          <rect x="30" y="155" width="16" height="10" rx="3" fill="#2176ae"/>
+          <text x="51" y="163" font-size="8.5" fill="#0d3b66" font-family="sans-serif">Терморегулятор</text>
+
+          <!-- Конденсатор - задняя стенка (стрелки) -->
+          <text x="100" y="365" text-anchor="middle" font-size="8" fill="#2176ae" font-family="sans-serif" visibility="hidden">Конденсатор (задняя стенка)</text>
+
+          <!-- Дренаж -->
+          <circle cx="100" cy="318" r="4" fill="#2176ae" opacity="0.6"/>
+          <text x="100" y="330" text-anchor="middle" font-size="8" fill="#0d3b66" font-family="sans-serif">Дренаж</text>
+
+          <!-- Стрелки цикла -->
+          <path d="M 10 70 Q 2 180 10 290" stroke="#5fa8d3" stroke-width="2" fill="none" stroke-dasharray="6 3" marker-end="url(#arr)"/>
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#5fa8d3"/>
+            </marker>
+          </defs>
+          <text x="6" y="185" font-size="7" fill="#2176ae" font-family="sans-serif" transform="rotate(-90 6 185)">хладагент</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── НЕИСПРАВНОСТИ ──────────────────────────────── -->
+<section id="faults" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-tag">Раздел 2</div>
+    <h2 class="section-title">Основные неисправности</h2>
+    <p class="section-desc">Для каждой неисправности указаны признаки, возможные причины и безопасные действия пользователя.</p>
+
+    <div class="faults-grid">
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">⚡</span>
+          <span class="fault-name">Холодильник не включается</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">Холодильник никак не реагирует на включение, нет звука, свет не загорается.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Нет напряжения в розетке</li>
+                <li>Повреждён сетевой шнур или вилка</li>
+                <li>Сработала защитная автоматика</li>
+                <li>Терморегулятор в положении «0»</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Проверьте розетку другим прибором, осмотрите вилку и шнур, убедитесь, что терморегулятор не в нулевом положении.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">🔧</span>
+          <span class="fault-name">Компрессор гудит, но не запускается</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">Слышен гул или щелчки, компрессор пытается запуститься, но сразу останавливается.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Неисправно пускозащитное реле</li>
+                <li>Обмотки компрессора повреждены</li>
+                <li>Низкое напряжение в сети</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Проверьте напряжение в сети. Если проблема не устранилась — вызовите мастера.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">🌡️</span>
+          <span class="fault-name">Нет охлаждения при работающем компрессоре</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">Компрессор работает, но в камере тепло; задняя стенка холодильника холодная или тёплая.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Утечка хладагента</li>
+                <li>Засор капиллярной трубки</li>
+                <li>Неисправен терморегулятор</li>
+                <li>Неплотно закрыта дверь</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Проверьте плотность закрытия двери и уплотнитель. Остальное — задача специалиста.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">⏱️</span>
+          <span class="fault-name">Компрессор работает без остановки</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">Компрессор не выключается, температура в камере не достигает заданной, расход электроэнергии повышен.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Повреждён уплотнитель двери</li>
+                <li>Утечка хладагента</li>
+                <li>Неисправен терморегулятор</li>
+                <li>Холодильник стоит у источника тепла</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Проверьте уплотнитель, отодвиньте холодильник от батареи/плиты, выставьте правильную температуру.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">🔊</span>
+          <span class="fault-name">Сильный шум и вибрация</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">Холодильник гудит, трясётся, стучит при работе.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Холодильник стоит неровно</li>
+                <li>Ослабли крепления компрессора</li>
+                <li>Трубки касаются корпуса</li>
+                <li>Износ амортизаторов компрессора</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Выставьте холодильник по уровню, убедитесь, что ничего не стоит на корпусе и не касается стен.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">❄️</span>
+          <span class="fault-name">Образование льда в камере</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">На стенках холодильной камеры нарастает толстый слой льда или инея.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Повреждён уплотнитель двери</li>
+                <li>Слишком холодная установка терморегулятора</li>
+                <li>Дверь часто открывается</li>
+                <li>Хранятся горячие продукты</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Разморозьте холодильник, проверьте уплотнитель, установите умеренный режим охлаждения.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">💡</span>
+          <span class="fault-name">Не горит лампа освещения</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">При открытии камеры свет не включается.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Перегорела лампочка</li>
+                <li>Неисправен выключатель двери</li>
+                <li>Нарушен контакт в патроне</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Замените лампочку на аналогичную (та же мощность и цоколь). Если не помогло — нужен мастер.</div>
+        </div>
+      </div>
+
+      <div class="fault-card">
+        <div class="fault-header">
+          <span class="fault-icon">💧</span>
+          <span class="fault-name">Вода внутри камеры</span>
+        </div>
+        <div class="fault-body">
+          <div class="fault-row">
+            <div class="fault-label">Признаки</div>
+            <div class="fault-text">На дне камеры скапливается вода, иногда вытекает наружу.</div>
+          </div>
+          <div class="fault-row">
+            <div class="fault-label">Возможные причины</div>
+            <div class="fault-text">
+              <ul>
+                <li>Засорено дренажное отверстие</li>
+                <li>Повреждён уплотнитель, конденсат</li>
+                <li>Засорена дренажная трубка</li>
+              </ul>
+            </div>
+          </div>
+          <div class="user-can">✔ Прочистите дренажное отверстие спичкой или ершиком, промойте тёплой водой.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Таблица сводная -->
+    <h3 style="font-family:'Geologica',sans-serif; font-weight:700; color:var(--deep); margin: 48px 0 20px; font-size:1.2rem;">Сводная таблица неисправностей</h3>
+    <div style="overflow-x:auto;">
+      <table class="faults-table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Неисправность</th>
+            <th>Возможная причина</th>
+            <th>Действие пользователя</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Не включается</td><td>Нет питания, шнур, реле</td><td>Проверить розетку, шнур, регулятор</td></tr>
+          <tr><td>2</td><td>Компрессор гудит, не запускается</td><td>Реле, обмотки, низкое напряжение</td><td>Проверить напряжение, вызвать мастера</td></tr>
+          <tr><td>3</td><td>Нет охлаждения</td><td>Утечка, засор, терморегулятор</td><td>Проверить уплотнитель, вызвать мастера</td></tr>
+          <tr><td>4</td><td>Работает без остановки</td><td>Уплотнитель, хладагент, терморег.</td><td>Уплотнитель, отодвинуть от тепла</td></tr>
+          <tr><td>5</td><td>Шум и вибрация</td><td>Неровная установка, крепления</td><td>Выставить по уровню</td></tr>
+          <tr><td>6</td><td>Лёд в камере</td><td>Уплотнитель, режим, конденсат</td><td>Разморозить, проверить уплотнитель</td></tr>
+          <tr><td>7</td><td>Не горит лампа</td><td>Перегорела, выключатель</td><td>Заменить лампу</td></tr>
+          <tr><td>8</td><td>Вода в камере</td><td>Засор дренажа</td><td>Прочистить дренаж</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ДИАГНОСТИКА ─────────────────────────────────── -->
+<section id="diag">
+  <div class="section-inner">
+    <div class="section-tag">Раздел 3</div>
+    <h2 class="section-title">Диагностика</h2>
+    <p class="section-desc">Выберите признак неисправности — получите пошаговую инструкцию.</p>
+
+    <div class="diag-buttons">
+      <button class="diag-btn" onclick="showDiag('cold')">🌡️ Не морозит</button>
+      <button class="diag-btn" onclick="showDiag('noise')">🔊 Сильно шумит</button>
+      <button class="diag-btn" onclick="showDiag('off')">⚡ Не включается</button>
+      <button class="diag-btn" onclick="showDiag('water')">💧 Появилась вода</button>
+      <button class="diag-btn" onclick="showDiag('nonstop')">⏱️ Компрессор постоянно работает</button>
+    </div>
+
+    <div id="diag-cold" class="diag-result">
+      <div class="diag-result-title">🌡️ Холодильник не морозит</div>
+      <ol class="steps-list">
+        <li>Проверьте, что холодильник подключён к сети и терморегулятор не в положении «0».</li>
+        <li>Откройте дверь и проверьте плотность прилегания уплотнителя по всему периметру.</li>
+        <li>Убедитесь, что холодильник не стоит вплотную к стене — конденсатору нужна вентиляция.</li>
+        <li>Проверьте, не перегружена ли камера: тёплые и горячие продукты затрудняют охлаждение.</li>
+        <li>Если задняя стенка холодильника совсем холодная (не тёплая) — возможна утечка хладагента.</li>
+      </ol>
+      <div class="service-note">⚠ Если после всех проверок охлаждение не восстановилось — обратитесь в сервис. Работа с хладагентом выполняется только специалистом.</div>
+    </div>
+
+    <div id="diag-noise" class="diag-result">
+      <div class="diag-result-title">🔊 Холодильник сильно шумит</div>
+      <ol class="steps-list">
+        <li>Проверьте, ровно ли стоит холодильник — используйте строительный уровень или отрегулируйте ножки.</li>
+        <li>Убедитесь, что холодильник не касается стен, мебели или предметов.</li>
+        <li>Снимите с холодильника все предметы — они могут резонировать.</li>
+        <li>Проверьте, не касаются ли трубки задней стенки корпуса (аккуратно отодвиньте).</li>
+        <li>Обратите внимание, когда именно шумит — при запуске компрессора или постоянно.</li>
+      </ol>
+      <div class="service-note">⚠ Если громкий стук продолжается после всех проверок — возможно, повреждены амортизаторы компрессора. Нужен мастер.</div>
+    </div>
+
+    <div id="diag-off" class="diag-result">
+      <div class="diag-result-title">⚡ Холодильник не включается</div>
+      <ol class="steps-list">
+        <li>Подключите другой прибор (зарядку телефона) к той же розетке — есть ли питание?</li>
+        <li>Осмотрите вилку и шнур на наличие повреждений, перегибов, обгоревших мест.</li>
+        <li>Убедитесь, что терморегулятор не стоит в положении «0» или «выкл».</li>
+        <li>Проверьте, не выбил ли автоматический выключатель в щитке.</li>
+        <li>Попробуйте другую розетку.</li>
+      </ol>
+      <div class="service-note">⚠ При признаках гари, оплавления или искрения — немедленно обесточьте холодильник и вызовите мастера.</div>
+    </div>
+
+    <div id="diag-water" class="diag-result">
+      <div class="diag-result-title">💧 Вода в холодильной камере</div>
+      <ol class="steps-list">
+        <li>Найдите дренажное отверстие на задней стенке камеры (обычно в нижней части).</li>
+        <li>Прочистите его тонкой спичкой, ершиком или грушей с тёплой водой.</li>
+        <li>Проверьте уплотнитель — если он пропускает тёплый воздух, образуется конденсат.</li>
+        <li>Убедитесь, что поддон испарителя (снизу под холодильником) не переполнен.</li>
+      </ol>
+      <div class="service-note">⚠ Если вода продолжает скапливаться после прочистки дренажа — возможна разморозка испарителя. Обратитесь к специалисту.</div>
+    </div>
+
+    <div id="diag-nonstop" class="diag-result">
+      <div class="diag-result-title">⏱️ Компрессор работает без остановки</div>
+      <ol class="steps-list">
+        <li>Проверьте уплотнитель — поднесите лист бумаги к закрытой двери: его не должно затягивать.</li>
+        <li>Убедитесь, что холодильник не стоит рядом с батареей, плитой или под прямыми лучами солнца.</li>
+        <li>Не переполнена ли камера? Нужна циркуляция воздуха.</li>
+        <li>Установите умеренный режим на терморегуляторе (не максимальный).</li>
+        <li>Дайте холодильнику несколько часов для стабилизации температуры.</li>
+      </ol>
+      <div class="service-note">⚠ Если после всех мер компрессор по-прежнему не отключается — нужна проверка терморегулятора и герметичности контура специалистом.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── РЕМОНТ ──────────────────────────────────────── -->
+<section id="repair" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-tag">Раздел 4</div>
+    <h2 class="section-title">Особенности ремонта</h2>
+    <p class="section-desc">Разграничение задач: что владелец может сделать безопасно, а что доверить только мастеру.</p>
+
+    <div class="repair-grid">
+      <div class="repair-box self">
+        <div class="repair-box-title">
+          <span>🙋</span> Можно сделать самостоятельно
+        </div>
+        <ul class="repair-list">
+          <li>Проверить и заменить розетку / удлинитель</li>
+          <li>Осмотреть и очистить уплотнитель двери</li>
+          <li>Прочистить дренажное отверстие</li>
+          <li>Разморозить холодильник вручную</li>
+          <li>Выставить холодильник по уровню</li>
+          <li>Заменить лампочку (та же мощность и цоколь)</li>
+          <li>Установить оптимальный режим терморегулятора</li>
+          <li>Очистить конденсатор от пыли (задняя стенка)</li>
+        </ul>
+      </div>
+
+      <div class="repair-box pro">
+        <div class="repair-box-title">
+          <span>👷</span> Только специалист
+        </div>
+        <ul class="repair-list">
+          <li>Замена компрессора</li>
+          <li>Ремонт пускозащитного реле</li>
+          <li>Поиск и устранение утечки хладагента</li>
+          <li>Заправка хладагентом</li>
+          <li>Пайка трубок холодильного контура</li>
+          <li>Ремонт электропроводки холодильника</li>
+          <li>Вскрытие герметичного контура</li>
+          <li>Замена испарителя или конденсатора</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── БЕЗОПАСНОСТЬ ───────────────────────────────── -->
+<section id="safety">
+  <div class="section-inner">
+    <div class="section-tag">Раздел 5</div>
+    <h2 class="section-title">Правила безопасности</h2>
+    <p class="section-desc">Соблюдение этих правил обязательно при любом осмотре или обслуживании холодильника.</p>
+
+    <div class="safety-block">
+      <div class="safety-title">⚠ Важные правила</div>
+      <ul class="safety-rules">
+        <li class="ok">
+          <span class="s-icon">✓</span>
+          <span>Перед любым осмотром, очисткой или заменой лампы — <strong>отключите холодильник от сети</strong>.</span>
+        </li>
+        <li>
+          <span class="s-icon">✕</span>
+          <span>Нельзя самостоятельно вскрывать герметичный холодильный контур — это опасно и требует специального оборудования.</span>
+        </li>
+        <li>
+          <span class="s-icon">✕</span>
+          <span>Запрещено паять трубки, менять компрессор и заправлять хладагент без допуска и профессиональных инструментов.</span>
+        </li>
+        <li>
+          <span class="s-icon">✕</span>
+          <span>При запахе гари, искрении, сильном перегреве компрессора или видимых повреждениях проводки — <strong>немедленно прекратите эксплуатацию</strong> и обратитесь в сервис.</span>
+        </li>
+        <li>
+          <span class="s-icon">✕</span>
+          <span>Не используйте острые предметы для ускорения разморозки — можно повредить испаритель и нарушить герметичность контура.</span>
+        </li>
+        <li class="ok">
+          <span class="s-icon">✓</span>
+          <span>Все работы с электрической частью (кроме замены лампы) — только специалист.</span>
+        </li>
+        <li class="ok">
+          <span class="s-icon">✓</span>
+          <span>Вызов мастера при любом сомнении — правильное решение. Сложный ремонт всегда дешевле, чем новый холодильник.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── О ПРОЕКТЕ ───────────────────────────────────── -->
+<section id="about" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-tag">О проекте</div>
+    <h2 class="section-title">О проекте</h2>
+
+    <div class="about-box">
+      <p>Сайт создан с целью систематизации основных неисправностей холодильников марки <strong>«Бирюса»</strong> и представления способов их первичной диагностики в понятной и доступной форме.</p>
+      <p>Проект предназначен для владельцев бытовой техники, желающих самостоятельно разобраться в возможных причинах поломки, а также для обучающихся, изучающих основы технической эксплуатации холодильного оборудования.</p>
+      <p>Материалы сайта носят информационно-справочный характер. Сложные технические работы (замена компрессора, работа с хладагентом, ремонт электрики) должны выполняться исключительно квалифицированными специалистами.</p>
+      <p>Сайт выполнен в рамках индивидуального учебного проекта.</p>
+    </div>
+
+    <!-- Источники -->
+    <h3 style="font-family:'Geologica',sans-serif; font-weight:700; color:var(--deep); margin: 40px 0 16px; font-size:1.1rem;">Список использованных источников</h3>
+    <ul class="sources-list">
+      <li>Техническая документация и паспорт холодильников серии «Бирюса» (АО «Красноярский завод холодильников «Бирюса»)</li>
+      <li>Алексеев В.П. Ремонт бытовых холодильников. — М.: Высшая школа, 2008.</li>
+      <li>Сайт производителя: biryusa.ru — технические характеристики и рекомендации по эксплуатации</li>
+      <li>ГОСТ 16317-99. Приборы холодильные электрические бытовые. Общие технические условия.</li>
+      <li>Правила технической эксплуатации бытовых холодильников. Учебное пособие для учреждений СПО.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <p>© Основные неисправности и особенности ремонта холодильников марки «Бирюса» &nbsp;·&nbsp; Индивидуальный проект</p>
+  <p style="margin-top:6px; opacity:0.6; font-size:0.8rem;">Сайт носит информационно-справочный характер. При серьёзных неисправностях обращайтесь к специалисту.</p>
+</footer>
+
+<script>
+  // Диагностика
+  function showDiag(key) {
+    // Скрыть все
+    document.querySelectorAll('.diag-result').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.diag-btn').forEach(el => el.classList.remove('active'));
+    // Показать нужный
+    const result = document.getElementById('diag-' + key);
+    if (result) {
+      result.classList.add('visible');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    // Активная кнопка
+    event.target.classList.add('active');
+  }
+
+  // Подсветка активного пункта навигации
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
